@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>САЙТ ОНЛАЙН СОЦ СЕТЬ</title>
+
+  <link rel="stylesheet" href="style.css">
+  
+</head>
+
+
+<body>
+  
+
+  <div class="sidebar">
+    <h2>САЙТ ОНЛАЙН СОЦ СЕТЬ</h2>
+
+    <a href="profile.html" class="menu-btn">Профиль</a>
+    <a href="chats.html" class="menu-btn">Чаты</a>
+    <a href="settings.html" class="menu-btn">Настройки</a>
+  </div>
+
+  <div class="content">
+
+    <h2>Общий чат</h2>
+
+    <div class="chat">
+
+      <div class="message">
+        <b>Null:</b> привет миру
+      </div>
+
+      <div class="message">
+        <b>Dima:</b> кто создал этот сервер
+      </div>
+
+    </div>
+
+    <input type="text" placeholder="Сообщение..." />
+    <button>Отправить</button>
+
+  </div>
+<script src="/socket.io/socket.io.js"></script>
+
+<script>
+  const socket = io();
+
+  const input = document.querySelector("input");
+  const chat = document.querySelector(".chat");
+  const button = document.querySelector("button");
+
+  function sendMessage() {
+    if (input.value.trim() === "") return;
+
+    socket.emit("message", input.value);
+
+    input.value = "";
+  }
+
+  button.onclick = sendMessage;
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      sendMessage();
+    }
+  });
+
+  socket.on("message", (msg) => {
+    const div = document.createElement("div");
+    div.className = "message";
+    div.innerHTML = "<b>Кто-то:</b> " + msg;
+
+    chat.appendChild(div);
+  });
+</script>
+
+</body>
+</html>
